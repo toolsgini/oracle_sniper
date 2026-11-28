@@ -1,0 +1,18 @@
+
+name: Cron 2 Minute Test
+
+on:
+  schedule:
+    - cron: "*/2 * * * *"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check scheduler
+        run: |
+          echo "CRON IS WORKING!"
+          echo "Triggered at:"
+          date -u
+          echo "Event: ${{ github.event_name }}"
